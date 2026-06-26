@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nginx-server-config
+data:
+  default.conf: |
+    server {
+        listen {{ .Values.service.port }};
+        server_name {{ include "nginx.fullname" . }};
+
+        location / {
+            root /usr/share/nginx/html;
+            index index.html index.htm;
+        }
+    }
